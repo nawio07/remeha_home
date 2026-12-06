@@ -124,6 +124,34 @@ class RemehaHomeAPI:
         )
         response.raise_for_status()
 
+    async def async_set_dhw_mode(self, hot_water_zone_id: str, mode: str):
+        """Set a hot water zone mode: 'anti-frost' (Eco), 'schedule' or 'continuous-comfort'."""
+        if mode not in ("anti-frost", "schedule", "continuous-comfort"):
+            raise ValueError(f"Unsupported hot water mode: {mode}")
+        response = await self._async_api_request(
+            "POST",
+            f"/hot-water-zones/{hot_water_zone_id}/modes/{mode}",
+        )
+        response.raise_for_status()
+
+    async def async_set_dhw_comfort_setpoint(self, hot_water_zone_id: str, setpoint: float):
+        """Set the comfort target temperature of a hot water zone."""
+        response = await self._async_api_request(
+            "POST",
+            f"/hot-water-zones/{hot_water_zone_id}/comfort-setpoint",
+            json={"comfortSetpoint": setpoint},
+        )
+        response.raise_for_status()
+
+    async def async_set_dhw_reduced_setpoint(self, hot_water_zone_id: str, setpoint: float):
+        """Set the reduced (Eco) target temperature of a hot water zone."""
+        response = await self._async_api_request(
+            "POST",
+            f"/hot-water-zones/{hot_water_zone_id}/reduced-setpoint",
+            json={"reducedSetpoint": setpoint},
+        )
+        response.raise_for_status()
+
     async def async_get_appliance_technical_information(
         self, appliance_id: str
     ) -> dict:

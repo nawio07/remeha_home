@@ -34,6 +34,23 @@
                     }
                 }
             }
+        },
+        "water_heater": {
+            "dhw": {
+                "state": {
+                    "eco": "Eco",
+                    "schedule": "Schedule",
+                    "comfort": "Comfort"
+                }
+            }
+        },
+        "number": {
+            "dhw_comfort_setpoint": {
+                "name": "Comfort setpoint"
+            },
+            "dhw_reduced_setpoint": {
+                "name": "Eco setpoint"
+            }
         }
     }
 }

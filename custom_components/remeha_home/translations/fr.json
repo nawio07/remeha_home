@@ -30,6 +30,23 @@
                     }
                 }
             }
+        },
+        "water_heater": {
+            "dhw": {
+                "state": {
+                    "eco": "Éco",
+                    "schedule": "Programme",
+                    "comfort": "Confort"
+                }
+            }
+        },
+        "number": {
+            "dhw_comfort_setpoint": {
+                "name": "Consigne confort"
+            },
+            "dhw_reduced_setpoint": {
+                "name": "Consigne éco"
+            }
         }
     }
 }
