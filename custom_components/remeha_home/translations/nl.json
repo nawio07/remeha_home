@@ -34,9 +34,9 @@
         "water_heater": {
             "dhw": {
                 "state": {
-                    "eco": "Eco",
                     "schedule": "Klokprogramma",
-                    "comfort": "Comfort"
+                    "comfort": "Comfort",
+                    "off": "Vorstbeveiliging"
                 }
             }
         },
@@ -45,7 +45,7 @@
                 "name": "Comfort-setpoint"
             },
             "dhw_reduced_setpoint": {
-                "name": "Eco-setpoint"
+                "name": "Verlaagde setpoint"
             }
         }
     }

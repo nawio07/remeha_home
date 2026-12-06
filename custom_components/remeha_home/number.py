@@ -49,7 +49,7 @@ DHW_NUMBERS = [
     RemehaDhwNumberDescription(
         key="dhw_reduced_setpoint",
         translation_key="dhw_reduced_setpoint",
-        name="Eco setpoint",
+        name="Reduced setpoint",
         data_key="reducedSetpoint",
         range_min_key="reducedSetpointMin",
         range_max_key="reducedSetpointMax",

@@ -1,0 +1,21 @@
+{
+    "entity": {
+        "water_heater": {
+            "dhw": {
+                "state": {
+                    "schedule": "Harmonogram",
+                    "comfort": "Komfort",
+                    "off": "Ochrona przed zamarzaniem"
+                }
+            }
+        },
+        "number": {
+            "dhw_comfort_setpoint": {
+                "name": "Temperatura komfortowa"
+            },
+            "dhw_reduced_setpoint": {
+                "name": "Temperatura obniżona"
+            }
+        }
+    }
+}

@@ -34,9 +34,9 @@
         "water_heater": {
             "dhw": {
                 "state": {
-                    "eco": "Éco",
                     "schedule": "Programme",
-                    "comfort": "Confort"
+                    "comfort": "Confort",
+                    "off": "Hors-gel"
                 }
             }
         },
@@ -45,7 +45,7 @@
                 "name": "Consigne confort"
             },
             "dhw_reduced_setpoint": {
-                "name": "Consigne éco"
+                "name": "Consigne réduite"
             }
         }
     }

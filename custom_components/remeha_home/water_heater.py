@@ -22,12 +22,12 @@ from .coordinator import RemehaHomeUpdateCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
-OP_ECO = "eco"
+OP_FROST = "off"  # Remeha "anti-frost" (frost protection)
 OP_SCHEDULE = "schedule"
 OP_COMFORT = "comfort"
 
 OPERATION_TO_API_MODE = {
-    OP_ECO: "anti-frost",
+    OP_FROST: "anti-frost",
     OP_SCHEDULE: "schedule",
     OP_COMFORT: "continuous-comfort",
 }
@@ -47,7 +47,7 @@ def remeha_dhw_mode_to_operation(mode: str | None) -> str | None:
     if "comfort" in m:
         return OP_COMFORT
     if m in ("off", "antifrost", "anti-frost", "frostprotection", "eco", "reduced"):
-        return OP_ECO
+        return OP_FROST
     return None
 
 
@@ -78,7 +78,7 @@ class RemehaHomeWaterHeater(CoordinatorEntity, WaterHeaterEntity):
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_precision = PRECISION_HALVES
     _attr_target_temperature_step = 0.5
-    _attr_operation_list = [OP_ECO, OP_SCHEDULE, OP_COMFORT]
+    _attr_operation_list = [OP_SCHEDULE, OP_COMFORT, OP_FROST]
     _attr_supported_features = (
         WaterHeaterEntityFeature.TARGET_TEMPERATURE
         | WaterHeaterEntityFeature.OPERATION_MODE
@@ -118,22 +118,17 @@ class RemehaHomeWaterHeater(CoordinatorEntity, WaterHeaterEntity):
 
     @property
     def target_temperature(self) -> float | None:
-        if self.current_operation == OP_ECO:
-            return self._data.get("reducedSetpoint")
-        return self._data.get("targetSetpoint", self._data.get("comfortSetPoint"))
+        """The comfort setpoint; the reduced one has its own number entity."""
+        return self._data.get("comfortSetPoint")
 
     @property
     def min_temp(self) -> float:
         ranges = self._data.get("setPointRanges") or {}
-        if self.current_operation == OP_ECO:
-            return ranges.get("reducedSetpointMin", 10.0)
         return ranges.get("comfortSetpointMin", self._data.get("setPointMin", 40.0))
 
     @property
     def max_temp(self) -> float:
         ranges = self._data.get("setPointRanges") or {}
-        if self.current_operation == OP_ECO:
-            return ranges.get("reducedSetpointMax", 60.0)
         return ranges.get("comfortSetpointMax", self._data.get("setPointMax", 65.0))
 
     @property
@@ -142,6 +137,7 @@ class RemehaHomeWaterHeater(CoordinatorEntity, WaterHeaterEntity):
         return {
             "remeha_mode": d.get("dhwZoneMode"),
             "dhw_status": d.get("dhwStatus"),
+            "active_setpoint": d.get("targetSetpoint"),
             "comfort_setpoint": d.get("comfortSetPoint"),
             "reduced_setpoint": d.get("reducedSetpoint"),
             "next_switch_time": d.get("nextSwitchTime"),
@@ -162,8 +158,5 @@ class RemehaHomeWaterHeater(CoordinatorEntity, WaterHeaterEntity):
         temperature = kwargs.get(ATTR_TEMPERATURE)
         if temperature is None:
             return
-        if self.current_operation == OP_ECO:
-            await self.api.async_set_dhw_reduced_setpoint(self.hot_water_zone_id, temperature)
-        else:
-            await self.api.async_set_dhw_comfort_setpoint(self.hot_water_zone_id, temperature)
+        await self.api.async_set_dhw_comfort_setpoint(self.hot_water_zone_id, temperature)
         await self.coordinator.async_request_refresh()

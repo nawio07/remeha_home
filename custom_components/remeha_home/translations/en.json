@@ -38,9 +38,9 @@
         "water_heater": {
             "dhw": {
                 "state": {
-                    "eco": "Eco",
                     "schedule": "Schedule",
-                    "comfort": "Comfort"
+                    "comfort": "Comfort",
+                    "off": "Frost protection"
                 }
             }
         },
@@ -49,7 +49,7 @@
                 "name": "Comfort setpoint"
             },
             "dhw_reduced_setpoint": {
-                "name": "Eco setpoint"
+                "name": "Reduced setpoint"
             }
         }
     }
